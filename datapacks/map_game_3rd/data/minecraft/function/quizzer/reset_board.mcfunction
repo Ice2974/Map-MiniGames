@@ -16,10 +16,6 @@ scoreboard players set quizzer.alloc board 0
 scoreboard players set quizzer.rand board 0
 scoreboard players set quizzer.dup board 0
 scoreboard players set quizzer.draw.pos board 0
-scoreboard players set quizzer.draw.rem_mc board 0
-scoreboard players set quizzer.draw.rem_ai board 0
-scoreboard players set quizzer.draw.ai board 0
-scoreboard players set quizzer.draw.coin board 0
 scoreboard players set quizzer.th.80 board 0
 scoreboard players set quizzer.th.60 board 0
 scoreboard players set quizzer.th.40 board 0
@@ -36,4 +32,3 @@ scoreboard players set quizzer.dbg.idx board 0
 scoreboard players set quizzer.hud.raw board 0
 scoreboard players set quizzer.orig.ans board 0
 scoreboard players set quizzer.perm board 0
-scoreboard players set quizzer.tmp.half board 0

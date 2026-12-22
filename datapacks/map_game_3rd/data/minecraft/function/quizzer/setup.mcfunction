@@ -21,8 +21,6 @@ execute unless score quizzer.cfg.prepare board matches 1.. run scoreboard player
 execute unless score quizzer.cfg.limit board matches 1.. run scoreboard players set quizzer.cfg.limit board 300
 execute unless score quizzer.cfg.settle board matches 1.. run scoreboard players set quizzer.cfg.settle board 100
 execute unless score quizzer.cfg.over board matches 1.. run scoreboard players set quizzer.cfg.over board 100
-# AI 题配额除数：每场 AI 题最多 floor(总题数 / ai_div)（默认 4，即约占 1/4）
-execute unless score quizzer.cfg.ai_div board matches 1.. run scoreboard players set quizzer.cfg.ai_div board 4
 
 # 派生显示值：每题秒数（向上取整）
 scoreboard players set quizzer.cfg.20 board 20
@@ -46,10 +44,6 @@ scoreboard players add quizzer.alloc board 0
 scoreboard players add quizzer.rand board 0
 scoreboard players add quizzer.dup board 0
 scoreboard players add quizzer.draw.pos board 0
-scoreboard players add quizzer.draw.rem_mc board 0
-scoreboard players add quizzer.draw.rem_ai board 0
-scoreboard players add quizzer.draw.ai board 0
-scoreboard players add quizzer.draw.coin board 0
 scoreboard players add quizzer.th.80 board 0
 scoreboard players add quizzer.th.60 board 0
 scoreboard players add quizzer.th.40 board 0
@@ -66,7 +60,6 @@ scoreboard players add quizzer.dbg.idx board 0
 scoreboard players add quizzer.hud.raw board 0
 scoreboard players add quizzer.orig.ans board 0
 scoreboard players add quizzer.perm board 0
-scoreboard players add quizzer.tmp.half board 0
 
 # 加载题库（docs/data/quizzer.md 由 gen_quizzer_bank.py 生成）
 function minecraft:quizzer/bank/load_all

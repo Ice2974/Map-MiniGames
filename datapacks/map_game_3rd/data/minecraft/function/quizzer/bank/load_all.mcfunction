@@ -1,5 +1,5 @@
 ## 方块问答王：重置并加载题库（由 quizzer/setup 每次 reload 调用）
-data modify storage quizzer:bank meta set value {version:"2026-12-18",total:150,mc:110,ai:40}
+data modify storage quizzer:bank meta set value {version:"2026-12-18",total:110,mc:110}
 data modify storage quizzer:bank questions set value []
 function minecraft:quizzer/bank/load_00
 function minecraft:quizzer/bank/load_01
@@ -23,11 +23,3 @@ function minecraft:quizzer/bank/load_18
 function minecraft:quizzer/bank/load_19
 function minecraft:quizzer/bank/load_20
 function minecraft:quizzer/bank/load_21
-function minecraft:quizzer/bank/load_22
-function minecraft:quizzer/bank/load_23
-function minecraft:quizzer/bank/load_24
-function minecraft:quizzer/bank/load_25
-function minecraft:quizzer/bank/load_26
-function minecraft:quizzer/bank/load_27
-function minecraft:quizzer/bank/load_28
-function minecraft:quizzer/bank/load_29

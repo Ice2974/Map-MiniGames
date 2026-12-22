@@ -27,14 +27,11 @@
 
 ## 题库与抽题
 
-- 题库位于 [`docs/data/quizzer.md`](../data/quizzer.md)，共 150 题：
+- 题库位于 [`docs/data/quizzer.md`](../data/quizzer.md)，共 110 题：
   - 90 道 Minecraft 原版冷门机制题（`MC-001`~`MC-090`，按 26.4 Wiki 描述并标注 Wiki 依据）；
   - 20 道本地图常识题（`MAP-001`~`MAP-020`，仅涉及已实现内容与仓库文档）；
-  - 40 道外部 AI 课程单选题（`AI-xxx`，原固定种子 `20261218` 抽样 50 题后精简保留 40 题，来源“AI课程题库”）。
 - 题库部分题目带可选 `图标：minecraft:<物品ID>` 字段（文档中 50 题有图标）；实现会读取该字段并在展示区显示对应物品图标，未填图标的题目只显示文字。
-- 每场按题数随机抽题、同一场内不重复；为降低 AI 题占比，**每场 AI 题配额 = floor(总题数 / 4)**（配置键 `quizzer.cfg.ai_div`，默认 4），其余来自 MC + MAP 题库：
-  - 5 题：4 MC + 1 AI；10 题：8 MC + 2 AI；15 题：12 MC + 3 AI；20 题：15 MC + 5 AI。
-  - 抽题队列在开局时生成，每题的 MC/AI 顺序与具体题目均随机，AI 题始终不超过 MC 题。
+- 每场从全部 110 道题中随机抽取指定题数，同场不重复。
 - **选项随机化**：每题固定从 24 种排列里随机选择一种打乱 A/B/C/D 选项顺序，正确答案位置随之变化；展示区、聊天栏、结算答案和回答物品对应关系都使用打乱后的顺序，每次游玩答案位置不固定。
 - 修改 `docs/data/quizzer.md` 后运行 `python debug/scripts/gen_quizzer_bank.py` 重新生成游戏内题库数据（每次 `/reload` 由 `quizzer/setup` 加载）。
 
@@ -105,7 +102,7 @@
 | `/function minecraft:quizzer/debug/skip` | 跳过当前阶段（准备→第 1 题；答题→结算；结算→下一题） |
 | `/function minecraft:quizzer/debug/force_settle` | 强制结算当前题（仅答题阶段） |
 | `/function minecraft:quizzer/debug/force_over` | 强制结算整场并进入最终排名 |
-| `/function minecraft:quizzer/debug/show {index:0}` | 宏入口：显示指定题库下标（0..149）的题目 |
+| `/function minecraft:quizzer/debug/show {index:0}` | 宏入口：显示指定题库下标（0..109）的题目 |
 | `/function minecraft:quizzer/debug/set_count {count:5}` | 宏入口：设置本场题数（仅 5/10/15/20，下一场生效） |
 | `/function minecraft:quizzer/debug/reset_answer` | 重置当前题所有玩家回答状态并重新发放回答物品 |
 
@@ -117,7 +114,7 @@
 4. 选项每次随机排列，正确答案位置不固定；答对按剩余时间 >80%/>60%/>40%/>20%/>0% 得 5/4/3/2/1 分，答错或超时 0 分；全员答完提前结算。
 5. 本题结算 5 秒后自动进入下一题；全部题目结束后展示前 5 名（含玩家名与总分）及自己的名次/总分，排名按总分降序、并列同名次；约 5 秒后回等候大厅。
 6. 中途离场/掉线保留总分参与最终排名；每场重置后展示、回答物品、档案 marker、标签与计分无残留。
-7. 题数设置告示牌循环 5/10/15/20 并就地刷新第二行；派对模式从随机池进入并正常进入下一局；AI 题配额符合 `floor(总题数 / 4)`。
+7. 题数设置告示牌循环 5/10/15/20 并就地刷新第二行；派对模式从随机池进入并正常进入下一局。
 8. 调试入口仅向执行者反馈；`debug/show`、`debug/set_count` 为宏入口，其余核心逻辑不使用 macro。
 
 ## 范围外

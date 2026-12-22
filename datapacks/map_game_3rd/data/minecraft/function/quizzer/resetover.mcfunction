@@ -18,7 +18,7 @@ execute in minecraft:overworld run tp @a[team=quizzer,tag=!quizzer.play] -452 -6
 scoreboard players set quizzer.alloc board 0
 execute as @a[tag=quizzer.play] run function minecraft:quizzer/state/create_marker
 
-# 随机抽题（MC/MAP 与 AI 各半，AI 不超过 MC，同一场不重复）
+# 随机抽题（MC/MAP，同一场不重复）
 function minecraft:quizzer/state/draw
 
 # 展示区与准备界面

@@ -15,7 +15,7 @@ gamemode adventure @s[gamemode=spectator]
 tellraw @a [{"selector":"@s"}," §a加入了",{bold:true,color:"gold",text:"方块问答王"}]
 title @s title [{bold:true,color:"gold",text:"方块问答王"}]
 title @s subtitle ["知识抢答 · 手快者胜！"]
-tellraw @s ["\n ",{bold:true,color:"gold",text:"方块问答王"},"§6：同场同时抢答 Minecraft 原版知识、本地图设定以及人工智能相关知识！每题 15 秒，用快捷栏第 2/4/6/8 格的四件彩色回答物品右键提交 A/B/C/D；答对按剩余时间得 1~5 分，答错或超时 0 分，全员答完或超时后公布答案进入下一题，全部结束后按总分排名！\n"]
+tellraw @s ["\n ",{bold:true,color:"gold",text:"方块问答王"},"§6：同场同时抢答 Minecraft 原版知识和本地图设定！每题 15 秒，用快捷栏第 2/4/6/8 格的四件彩色回答物品右键提交 A/B/C/D；答对按剩余时间得 1~5 分，答错或超时 0 分，全员答完或超时后公布答案进入下一题，全部结束后按总分排名！\n"]
 execute in minecraft:overworld run tp @s -452 -45 420 0 0
 execute in minecraft:overworld run spawnpoint @s -452 -45 420 0 0
 
